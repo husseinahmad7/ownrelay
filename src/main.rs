@@ -140,12 +140,14 @@ fn init(dir: &Path) -> Result<()> {
     let params = CertificateParams::new(vec![NAME.to_string()])?;
     let key = KeyPair::generate_for(&PKCS_ED25519)?;
     let certificate = params.self_signed(&key)?;
-    let mut builder = DirBuilder::new();
+    let builder = DirBuilder::new();
     #[cfg(unix)]
-    {
+    let builder = {
         use std::os::unix::fs::DirBuilderExt;
+        let mut builder = builder;
         builder.mode(0o700);
-    }
+        builder
+    };
     builder.create(dir)?;
     if let Err(e) = new_private_file(&dir.join(KEY), &key.serialize_der())
         .and_then(|_| new_private_file(&dir.join(CERT), certificate.der().as_ref()))
