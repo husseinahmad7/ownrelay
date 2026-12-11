@@ -1,0 +1,47 @@
+name: Build and test OwnRelay
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x64
+            binary: ownrelay
+          - os: windows-2025
+            platform: windows-x64
+            binary: ownrelay.exe
+          - os: macos-15
+            platform: macos-arm64
+            binary: ownrelay
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Rust 1.93
+        run: rustup toolchain install 1.93.0 --profile minimal --component rustfmt --component clippy
+      - name: Verify formatting
+        run: cargo +1.93.0 fmt --check
+      - name: Lint
+        run: cargo +1.93.0 clippy --all-targets --locked -- -D warnings
+      - name: Test real paired peers
+        run: cargo +1.93.0 test --locked
+      - name: Build optimized binary
+        run: cargo +1.93.0 build --locked --release
+      - name: Upload preview build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ownrelay-${{ matrix.platform }}
+          path: target/release/${{ matrix.binary }}
+          if-no-files-found: error

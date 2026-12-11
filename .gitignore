@@ -1,0 +1,4 @@
+/target/
+/ownrelay-state/
+*.cert.der
+*.key.der
