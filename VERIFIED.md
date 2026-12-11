@@ -5,3 +5,12 @@
 - Windows x64 and macOS arm64: CI defined, not yet verified. No Android or iOS build.
 - LAN or a user-operated WireGuard network is a supported configuration concept, not a tested physical two-device or carrier-network deployment. No offline finding, actual theft exercise, formal security audit, or privileged OS controls.
 - Project Pages layout was checked in desktop (1440px) and mobile-width (390px) Chromium. Local rendered markup does not prove a live Pages deployment or published downloads.
+
+## December 11, 2026: desktop CI on main
+
+[Run 48781296384](https://github.com/husseinahmad7/ownrelay/actions/runs/48781296384)
+passed Linux x64, Windows x64 and Apple Silicon jobs at
+`500471b0163933698289886b3aafd144c522ee92`. The native paired-peer tests
+run on loopback; the optimized builds are separate CI artifacts. No physical
+cross-network test, signed installer, or Windows/macOS package is implied.
+The downloadable v0.1.0 Linux archive above is a distinct, unchanged release.
